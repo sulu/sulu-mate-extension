@@ -3,8 +3,9 @@ name: sulu-dev
 description: >-
   Entry point for any task in a Sulu CMS project (2.6 or 3.x): creating or changing page,
   article or snippet templates, Twig views, webspaces, content structure or localizations.
-  Apply it before writing any template XML, Twig view or webspace config, and whenever the
-  task depends on which Sulu version, webspaces, languages or templates the project has.
+  Apply it before writing any template XML, Twig view or webspace config, before filling page
+  or article content, and whenever the task depends on which Sulu version, webspaces, languages
+  or templates the project has.
 ---
 
 # Sulu development
@@ -50,6 +51,9 @@ What the tools do not tell you:
 
 ## Hard rules
 
+- Call `sulu-webspaces` before you use a webspace key or locale. Both are defined per project.
+- Call `sulu-templates` before you write or change template XML, Twig views or page and article
+  content. Template keys, property names and types are defined per project.
 - Never invent a property type. Use types that appear in `sulu-templates` output or in the
   project's own XML. A standard project uses few of them. If you need another one, for
   example for media or a selection, look it up in the Sulu documentation of the installed

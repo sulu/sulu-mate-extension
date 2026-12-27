@@ -1,6 +1,11 @@
 CHANGELOG
 =========
 
+0.5.0
+-----
+
+ * Remove `INSTRUCTIONS.md` and the `extra.ai-mate.instructions` key, which Mate no longer reads, and move its guidance into the `sulu-dev` skill
+
 0.4.0
 -----
 

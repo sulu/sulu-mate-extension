@@ -46,7 +46,7 @@ vendor/bin/mate discover
 ```
 
 Extension discovery is handled automatically after Composer install and update. Run `vendor/bin/mate discover` when you
-want to refresh discovery state and regenerate agent instruction artifacts manually.
+want to refresh discovery state, the installed skills and the Mate block in `AGENTS.md` manually.
 
 
 ## 🔧&nbsp; Available Tools
@@ -55,8 +55,7 @@ want to refresh discovery state and regenerate agent instruction artifacts manua
 - `sulu-webspaces`: webspaces with localizations, default templates and portals
 - `sulu-templates`: page and article templates with properties and block types
 
-Agents call a tool with `vendor/bin/mate tools:call <tool>`. See [INSTRUCTIONS.md](INSTRUCTIONS.md) for when to call
-which tool.
+Agents call a tool with `vendor/bin/mate tools:call <tool>`. The [skills](skills) tell them when to call which tool.
 
 
 ## 🧠&nbsp; Agent Skills
@@ -76,8 +75,9 @@ Run `vendor/bin/mate skills:list` to see their state.
 ### Mate Extension
 
 The extension plugs into [Symfony Mate](https://symfony.com/doc/current/ai/components/mate.html). Mate finds the tools
-and skills of installed extensions and writes them into the agent instructions of your project. Coding agents then run
-the tools through the Mate CLI (`vendor/bin/mate tools:call`) and get Sulu-specific facts instead of guessing them.
+and skills of installed extensions, installs the skills and lists the extensions in your
+`AGENTS.md`. Coding agents then run the tools through the Mate CLI (`vendor/bin/mate tools:call`) and get Sulu-specific
+facts instead of guessing them.
 
 ### Development
 

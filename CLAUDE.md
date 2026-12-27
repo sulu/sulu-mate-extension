@@ -21,7 +21,7 @@ Current workflow assumptions:
 
 - projects are initialized with `vendor/bin/mate init`
 - Composer install and update handle extension discovery
-- `vendor/bin/mate discover` refreshes discovery state and regenerates `mate/AGENT_INSTRUCTIONS.md`
+- `vendor/bin/mate discover` refreshes discovery state, the installed skills and the managed Mate block in `AGENTS.md`
 - debugging commands include `mate debug:capabilities`, `mate debug:extensions`, and `mate tools:list`, `mate tools:inspect`, `mate tools:call`
 
 ## Common Commands
@@ -40,7 +40,7 @@ vendor/bin/mate debug:extensions
 - `src/Capability/` is where tools and resources go
 - `config/config.php` registers services
 - `skills/<name>/SKILL.md` holds the Agent Skills, declared in `extra.ai-mate.skills`; the `name` in the frontmatter must match the directory
-- `INSTRUCTIONS.md` provides agent guidance for the capabilities
+- The skills carry the agent guidance for the capabilities, so every tool is named in a `SKILL.md`
 
 ## Service Registration
 
@@ -72,7 +72,7 @@ $services->set(YourTool::class);
 
 When updating this package:
 
-1. Keep `README.md`, `CLAUDE.md`, `AGENTS.md`, and `INSTRUCTIONS.md` mutually consistent
+1. Keep `README.md`, `CLAUDE.md`, `AGENTS.md`, and the skills mutually consistent
 2. Prefer concrete capability examples over placeholder prose
 3. Avoid documenting steps that are obsolete in current Mate workflows
 
