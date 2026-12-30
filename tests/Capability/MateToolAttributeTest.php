@@ -43,4 +43,29 @@ class MateToolAttributeTest extends TestCase
         $this->assertSame($name, $tool->name);
         $this->assertNotEmpty($tool->description);
     }
+
+    /**
+     * Skills are the only place where agents learn when to call a tool.
+     * Reads the tools from the source directory, so that a new tool cannot be forgotten.
+     */
+    public function testEveryToolIsNamedInASkill(): void
+    {
+        $skills = implode('', array_map(file_get_contents(...), glob(__DIR__.'/../../skills/*/SKILL.md') ?: []));
+
+        $names = [];
+        foreach (glob(__DIR__.'/../../src/Capability/*.php') ?: [] as $file) {
+            $class = 'Sulu\\MateExtension\\Capability\\'.basename($file, '.php');
+            $this->assertTrue(class_exists($class));
+            foreach ((new \ReflectionClass($class))->getMethods() as $method) {
+                foreach ($method->getAttributes(MateTool::class) as $attribute) {
+                    $names[] = $attribute->newInstance()->name;
+                }
+            }
+        }
+
+        $this->assertNotEmpty($names);
+        foreach ($names as $name) {
+            $this->assertStringContainsString($name, $skills);
+        }
+    }
 }

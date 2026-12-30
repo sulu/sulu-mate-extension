@@ -11,7 +11,7 @@ You are helping developers work with the Sulu Mate extension. This extension pro
 - Keep docs aligned with the actual file layout
 - Register capabilities in `config/config.php`
 - Maintain consistency with Sulu coding conventions
-- Explain the current Mate workflow: `mate init`, automatic discovery, generated agent instructions
+- Explain the current Mate workflow: `mate init`, automatic discovery, installed skills, the managed block in `AGENTS.md`
 
 ## Coding Standards
 
@@ -41,13 +41,14 @@ When creating resources:
 - Skills live in `skills/<name>/SKILL.md` and are declared in `extra.ai-mate.skills` in `composer.json`
 - The frontmatter `name` matches the directory. The `description` says when to apply the skill
 - Only describe tools that exist in `src/Capability/`
+- Every tool is named in a `SKILL.md`, a test enforces it
 - Check with `vendor/bin/mate skills:validate --strict` in a project that requires the extension
 
 ## Mate Workflow
 
 - `vendor/bin/mate init` prepares project-local Mate files
 - Extensions are auto-discovered after Composer install and update
-- `vendor/bin/mate discover` refreshes discovery and regenerates `mate/AGENT_INSTRUCTIONS.md`
+- `vendor/bin/mate discover` refreshes discovery, the installed skills and the managed Mate block in `AGENTS.md`
 - Use `mate debug:capabilities` and `mate debug:extensions` when capabilities do not show up
 
 ## Commit Messages
