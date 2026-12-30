@@ -5,6 +5,7 @@ CHANGELOG
 -----
 
  * Remove `INSTRUCTIONS.md` and the `extra.ai-mate.instructions` key, which Mate ignores after 1.0.0-BETA1, and move its guidance into the `sulu-dev` skill
+ * Point the Symfony and Monolog bridges at the `admin` and `website` directories of Sulu, so that the service, profiler and log tools find their data without configuration
 
 0.4.0
 -----

@@ -39,6 +39,7 @@ vendor/bin/mate debug:extensions
 
 - `src/Capability/` is where tools and resources go
 - `config/config.php` registers services
+- `src/DependencyInjection/` holds compiler passes that adjust the parameters of the `symfony/*` bridges
 - `skills/<name>/SKILL.md` holds the Agent Skills, declared in `extra.ai-mate.skills`; the `name` in the frontmatter must match the directory
 - The skills carry the agent guidance for the capabilities, so every tool is named in a `SKILL.md`
 
