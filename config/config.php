@@ -12,9 +12,13 @@
 use Sulu\MateExtension\Capability\SuluInfo;
 use Sulu\MateExtension\Capability\TemplateInfo;
 use Sulu\MateExtension\Capability\WebspaceInfo;
+use Sulu\MateExtension\DependencyInjection\KernelContextPass;
+use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 
-return static function (ContainerConfigurator $container): void {
+return static function (ContainerConfigurator $container, ContainerBuilder $builder): void {
+    $builder->addCompilerPass(new KernelContextPass());
+
     $services = $container->services()
         ->defaults()
         ->autowire()
