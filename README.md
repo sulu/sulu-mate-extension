@@ -54,6 +54,7 @@ want to refresh discovery state, the installed skills and the Mate block in `AGE
 - `sulu-info`: installed `sulu/*` package versions
 - `sulu-webspaces`: webspaces with localizations, default templates and portals
 - `sulu-templates`: page and article templates with properties and block types
+- `sulu-twig-list` and `sulu-twig-verify`: the `sulu_*` Twig functions, filters and tests, and a check for one exact name
 
 Agents call a tool with `vendor/bin/mate tools:call <tool>`. The [skills](skills) tell them when to call which tool.
 
