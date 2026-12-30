@@ -11,8 +11,11 @@
 
 use Sulu\MateExtension\Capability\SuluInfo;
 use Sulu\MateExtension\Capability\TemplateInfo;
+use Sulu\MateExtension\Capability\TwigInfo;
 use Sulu\MateExtension\Capability\WebspaceInfo;
 use Sulu\MateExtension\DependencyInjection\KernelContextPass;
+use Sulu\MateExtension\Runtime\SourceLocator;
+use Sulu\MateExtension\Runtime\TwigExtensionReader;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 
@@ -31,4 +34,9 @@ return static function (ContainerConfigurator $container, ContainerBuilder $buil
 
     $services->set(TemplateInfo::class)
         ->arg('$projectDir', '%mate.root_dir%');
+
+    $services->set(SourceLocator::class);
+    $services->set(TwigExtensionReader::class);
+
+    $services->set(TwigInfo::class);
 };
