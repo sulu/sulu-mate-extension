@@ -59,6 +59,21 @@ Agents call a tool with `vendor/bin/mate tools:call <tool>`. See [INSTRUCTIONS.m
 which tool.
 
 
+## 📂&nbsp; Symfony and Monolog Bridges
+
+Sulu splits cache, profiler and logs into `admin` and `website`. The extension points the Mate Symfony and Monolog
+bridges at both directories, so no configuration is needed. The profiler path covers the `dev` environment.
+
+To use other paths, set them in `mate/config.php` of your project. Your value wins:
+
+```php
+$container->parameters()
+    ->set('ai_mate_monolog.log_dir', '%mate.root_dir%/var/log/website');
+```
+
+The other parameters are `ai_mate_symfony.cache_dir` and `ai_mate_symfony.profiler_dir`.
+
+
 ## 🧠&nbsp; Agent Skills
 
 The extension ships [Agent Skills](https://agentskills.io/) in [skills](skills). `mate discover` installs them into

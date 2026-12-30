@@ -1,6 +1,11 @@
 CHANGELOG
 =========
 
+0.5.0
+-----
+
+ * Point the Symfony and Monolog bridges at the `admin` and `website` directories of Sulu, so that the service, profiler and log tools find their data without configuration
+
 0.4.0
 -----
 
