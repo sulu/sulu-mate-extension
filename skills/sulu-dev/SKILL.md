@@ -23,6 +23,8 @@ instructions, usually `vendor/bin/mate`. Add `--format=json` for output you want
 | Installed `sulu/*` versions | `<mate> tools:call sulu-info` |
 | Webspaces, localizations, default templates, portals | `<mate> tools:call sulu-webspaces` |
 | Page and article templates with properties and block types | `<mate> tools:call sulu-templates` |
+| Valid property `type` values, with how often the project uses them | `<mate> tools:call sulu-property-types` |
+| Content type or resolver behind a property type | `<mate> tools:call sulu-content-types --name_prefix=<type>` |
 | Does a `sulu_*` Twig function, filter or test exist | `<mate> tools:call sulu-twig-verify --name=<name>` |
 | Which `sulu_*` Twig helpers exist | `<mate> tools:call sulu-twig-list --name_prefix=sulu_` |
 
@@ -49,6 +51,8 @@ What the tools do not tell you:
   whose file is missing is skipped without a sign. Read the block XML for those.
 - Snippet templates, form XML and custom template directories. The tool only reads
   `config/templates/pages` and `config/templates/articles`.
+- Plain property types such as `text_line` and `text_editor` in `sulu-content-types`. They go
+  through the default resolver.
 - Whether the Twig view renders what you expect. Read it.
 
 ## Hard rules
@@ -56,10 +60,9 @@ What the tools do not tell you:
 - Call `sulu-webspaces` before you use a webspace key or locale. Both are defined per project.
 - Call `sulu-templates` before you write or change template XML, Twig views or page and article
   content. Template keys, property names and types are defined per project.
-- Never invent a property type. Use types that appear in `sulu-templates` output or in the
-  project's own XML. A standard project uses few of them. If you need another one, for
-  example for media or a selection, look it up in the Sulu documentation of the installed
-  major version and check that it is registered. If you cannot confirm it, ask.
+- Never invent a property type. Use types from `sulu-property-types` or from the project's
+  own XML. A standard project uses few of them, so call `sulu-property-types` when you need
+  another one, for example for media or a selection. If the tool does not list it, ask.
 - Never invent a Twig helper. Check every `sulu_*` function, filter or test with
   `sulu-twig-verify` before you use it. The tool scans the installed `sulu/*` packages only.
 - Never invent the key of an existing template. Take keys of existing templates from
